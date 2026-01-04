@@ -134,8 +134,54 @@ def temporal_train_test_split(df, train_seasons, test_seasons):
     df_train = df[df['season'].isin(train_seasons)].copy()
     df_test = df[df['season'].isin(test_seasons)].copy()
     
-    print(f"\nTemporal split:")
     print(f"  Train: {df_train.shape[0]} samples")
     print(f"  Test: {df_test.shape[0]} samples")
     
     return df_train, df_test
+
+
+def prepare_fold_data(df_forwards, df_backs, fold='fold2'):
+    """
+    Prepare train/test splits for specified fold.
+    
+    Parameters:
+    -----------
+    df_forwards : pd.DataFrame
+        Forwards dataframe
+    df_backs : pd.DataFrame
+        Backs dataframe
+    fold : str
+        'fold1' or 'fold2'
+    
+    Returns:
+    --------
+    dict
+        Dictionary with train/test splits for both position groups
+    """
+    if fold == 'fold1':
+        train_seasons = ['2021-2022']
+        test_seasons = ['2022-2023']
+    elif fold == 'fold2':
+        train_seasons = ['2022-2023', '2023-2024']
+        test_seasons = ['2024-2025']
+    else:
+        raise ValueError("fold must be 'fold1' or 'fold2'")
+    
+    print(f"\n{'='*60}")
+    print(f"FOLD CONFIGURATION: {fold.upper()}")
+    print(f"{'='*60}")
+    print(f"Train seasons: {train_seasons}")
+    print(f"Test seasons: {test_seasons}")
+    
+    print("\nForwards split:")
+    fwd_train, fwd_test = temporal_train_test_split(df_forwards, train_seasons, test_seasons)
+    
+    print("\nBacks split:")
+    bck_train, bck_test = temporal_train_test_split(df_backs, train_seasons, test_seasons)
+    
+    return {
+        'forwards_train': fwd_train,
+        'forwards_test': fwd_test,
+        'backs_train': bck_train,
+        'backs_test': bck_test
+    }
