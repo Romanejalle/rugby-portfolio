@@ -1,0 +1,14 @@
+[
+  "points_per_80min_lag1",
+  "penalties_scored_lag1",
+  "position_Ouvreur",
+  "points_per_80min_lag2",
+  "carries_per_match_lag1",
+  "meters_per_carry_lag1",
+  "tries_per_match_lag1",
+  "offloads_per_match_lag1",
+  "tackle_success_rate_lag1",
+  "age",
+  "years_experience",
+  "bmi"
+]

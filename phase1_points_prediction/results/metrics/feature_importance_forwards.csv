@@ -1,0 +1,13 @@
+feature,importance
+points_per_80min_lag2,0.19631072312538125
+matches_started_ratio_lag1,0.12036869614460571
+points_per_80min_lag1,0.10377093108483615
+position_Talonneur,0.0793867123412288
+offloads_per_match_lag1,0.057704860570154566
+tackles_broken_per_match_lag1,0.05214147720798702
+meters_per_carry_lag1,0.03992265022224115
+matches_played_lag1,0.036718375389561374
+penalties_conceded_per_match_lag1,0.03358123549920516
+tackle_success_rate_lag1,0.03089911791989839
+minutes_per_match_lag1,0.030358308752887666
+height_cm,0.027982490734762003
