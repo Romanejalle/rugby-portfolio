@@ -1,0 +1,13 @@
+feature,importance
+meters_carried_per_match_lag1,0.5723418162719494
+carries_per_match_lag1,0.17306536424598387
+tackles_broken_per_match_lag1,0.029888388889283073
+penalties_conceded_per_match_lag1,0.02435574893225865
+tackles_per_match_lag1,0.018719395373666528
+offloads_per_match_lag1,0.017270506675043942
+meters_per_carry_lag1,0.014216321254521574
+minutes_per_match_lag1,0.013300619741083394
+total_minutes_lag1,0.012830497283219949
+matches_started_ratio_lag1,0.01275767889195142
+tackles_missed_per_match_lag1,0.01270158206249706
+tackle_success_rate_lag1,0.01038333281514955

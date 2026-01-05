@@ -1,0 +1,14 @@
+[
+  "meters_carried_per_match_lag1",
+  "carries_per_match_lag1",
+  "tackles_broken_per_match_lag1",
+  "penalties_conceded_per_match_lag1",
+  "tackles_per_match_lag1",
+  "offloads_per_match_lag1",
+  "meters_per_carry_lag1",
+  "minutes_per_match_lag1",
+  "total_minutes_lag1",
+  "matches_started_ratio_lag1",
+  "tackles_missed_per_match_lag1",
+  "tackle_success_rate_lag1"
+]
