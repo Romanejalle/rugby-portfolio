@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-01-04 21:09:09",
+  "timestamp": "2026-01-10 12:57:24",
   "phase": "Phase 1 - Points Prediction",
   "fold": "Fold 2",
   "train_seasons": [
@@ -7,78 +7,69 @@
     "2023-2024"
   ],
   "test_season": "2024-2025",
+  "target": "points_per_80min",
+  "methodology": "Walk-forward validation with feature selection",
   "forwards": {
-    "metrics": {
-      "train_r2": 0.8558997503166368,
-      "test_r2": 0.48538593627701454,
-      "cv_r2_mean": 0.18667262776780122,
-      "cv_r2_std": 0.3049155740218517,
-      "train_mae": 0.25138789463744965,
-      "test_mae": 0.5136197966915917,
-      "train_rmse": 0.3188515005660254,
-      "test_rmse": 0.7003176520501622,
-      "train_samples": 68,
-      "test_samples": 41,
-      "n_features": 12
-    },
-    "hyperparameters": {
-      "n_estimators": 200,
-      "max_depth": 5,
-      "min_samples_split": 2,
-      "min_samples_leaf": 1,
-      "random_state": 42,
-      "n_jobs": -1
-    },
-    "features": [
-      "points_per_80min_lag2",
+    "best_model": "Linear Regression",
+    "model_version": "optimized",
+    "n_features": 12,
+    "selected_features": [
+      "tries_per_80min_lag2",
       "matches_started_ratio_lag1",
-      "points_per_80min_lag1",
       "position_Talonneur",
-      "offloads_per_match_lag1",
-      "tackles_broken_per_match_lag1",
+      "points_per_80min_lag1",
+      "tackles_broken_per_80min_lag1",
+      "points_per_80min_lag2",
+      "meters_per_80min_lag1",
+      "meters_per_80min_lag2",
+      "tries_per_80min_lag1",
+      "carries_per_80min_lag1",
       "meters_per_carry_lag1",
-      "matches_played_lag1",
-      "penalties_conceded_per_match_lag1",
-      "tackle_success_rate_lag1",
-      "minutes_per_match_lag1",
-      "height_cm"
-    ]
+      "penalties_conceded_per_80min_lag1"
+    ],
+    "metrics_final": {
+      "model_name": "Linear Regression",
+      "train_r2": 0.5165220812266265,
+      "cv_r2_mean": -0.07374765236817962,
+      "cv_r2_std": 0.7012332775266373,
+      "test_r2": 0.5845771229951758,
+      "train_mae": 0.44918708687909936,
+      "test_mae": 0.5470726298720947,
+      "train_rmse": 0.5840424585759264,
+      "test_rmse": 0.6890625748123367,
+      "overfitting_gap": -0.06805504176854937
+    }
   },
   "backs": {
-    "metrics": {
-      "train_r2": 0.8568848082847886,
-      "test_r2": 0.6550998045165922,
-      "cv_r2_mean": 0.4684396470583866,
-      "cv_r2_std": 0.18196379731049075,
-      "train_mae": 0.8493474351513646,
-      "test_mae": 1.668413825115033,
-      "train_rmse": 1.33358132743425,
-      "test_rmse": 2.4374493495176495,
-      "train_samples": 76,
-      "test_samples": 52,
-      "n_features": 12
-    },
-    "hyperparameters": {
-      "n_estimators": 50,
-      "max_depth": null,
-      "min_samples_split": 5,
-      "min_samples_leaf": 1,
-      "random_state": 42,
-      "n_jobs": -1
-    },
-    "features": [
+    "best_model": "Random Forest",
+    "model_version": "optimized",
+    "n_features": 13,
+    "selected_features": [
       "points_per_80min_lag1",
       "penalties_scored_lag1",
       "position_Ouvreur",
+      "tries_per_80min_lag1",
       "points_per_80min_lag2",
-      "carries_per_match_lag1",
       "meters_per_carry_lag1",
-      "tries_per_match_lag1",
-      "offloads_per_match_lag1",
-      "tackle_success_rate_lag1",
-      "age",
-      "years_experience",
-      "bmi"
-    ]
+      "tackles_per_80min_lag1",
+      "age_squared",
+      "offloads_per_80min_lag1",
+      "tries_per_80min_lag2",
+      "bmi",
+      "conversion_success_rate_lag1",
+      "minutes_per_match_lag1"
+    ],
+    "metrics_final": {
+      "model_name": "Random Forest",
+      "train_r2": 0.8307802715648582,
+      "cv_r2_mean": 0.3872618865313468,
+      "cv_r2_std": 0.19910854998407598,
+      "test_r2": 0.6080535058524152,
+      "train_mae": 0.966006794127787,
+      "test_mae": 1.8019600864421164,
+      "train_rmse": 1.4501139634813798,
+      "test_rmse": 2.6934616803609184,
+      "overfitting_gap": 0.222726765712443
+    }
   }
 }

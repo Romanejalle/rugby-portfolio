@@ -1,0 +1,14 @@
+[
+  "tries_per_80min_lag2",
+  "matches_started_ratio_lag1",
+  "position_Talonneur",
+  "points_per_80min_lag1",
+  "tackles_broken_per_80min_lag1",
+  "points_per_80min_lag2",
+  "meters_per_80min_lag1",
+  "meters_per_80min_lag2",
+  "tries_per_80min_lag1",
+  "carries_per_80min_lag1",
+  "meters_per_carry_lag1",
+  "penalties_conceded_per_80min_lag1"
+]

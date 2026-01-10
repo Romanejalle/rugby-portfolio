@@ -1,0 +1,22 @@
+{
+  "group": "forwards",
+  "initial_features": 41,
+  "final_features": 12,
+  "model_version": "optimized",
+  "best_model_initial": "Linear Regression",
+  "best_model_final": "Linear Regression",
+  "metrics_before_optimization": {
+    "model": "Linear Regression",
+    "test_r2": 0.5743633201415563,
+    "cv_r2_mean": -1.2283790161748613,
+    "cv_r2_std": 2.0935097113338847,
+    "overfitting_gap": 0.08852242445627168
+  },
+  "metrics_after_optimization": {
+    "model": "Linear Regression",
+    "test_r2": 0.5845771229951758,
+    "cv_r2_mean": -0.07374765236817962,
+    "cv_r2_std": 0.7012332775266373,
+    "overfitting_gap": -0.06805504176854937
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "group": "backs",
+  "initial_features": 41,
+  "final_features": 13,
+  "model_version": "optimized",
+  "best_model_initial": "Random Forest",
+  "best_model_final": "Random Forest",
+  "metrics_before_optimization": {
+    "model": "Random Forest",
+    "test_r2": 0.6209473157224189,
+    "cv_r2_mean": 0.3343254550704925,
+    "cv_r2_std": 0.15219235017855398,
+    "overfitting_gap": 0.21565590056367023
+  },
+  "metrics_after_optimization": {
+    "model": "Random Forest",
+    "test_r2": 0.6080535058524152,
+    "cv_r2_mean": 0.3872618865313468,
+    "cv_r2_std": 0.19910854998407598,
+    "overfitting_gap": 0.222726765712443
+  }
+}
