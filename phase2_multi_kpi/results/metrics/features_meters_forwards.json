@@ -1,0 +1,14 @@
+[
+  "carries_per_80min_lag1",
+  "meters_per_80min_lag1",
+  "offloads_per_80min_lag1",
+  "meters_per_80min_lag2",
+  "penalties_conceded_per_80min_lag1",
+  "tackles_broken_per_80min_lag1",
+  "yellow_cards_lag1",
+  "line_breaks_per_80min_lag1",
+  "position_3\u00e8me ligne",
+  "has_red_or_orange_card_lag1",
+  "age_squared",
+  "bmi"
+]

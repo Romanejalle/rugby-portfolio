@@ -1,13 +1,13 @@
 feature,importance
-meters_carried_per_match_lag1,0.5723418162719494
-carries_per_match_lag1,0.17306536424598387
-tackles_broken_per_match_lag1,0.029888388889283073
-penalties_conceded_per_match_lag1,0.02435574893225865
-tackles_per_match_lag1,0.018719395373666528
-offloads_per_match_lag1,0.017270506675043942
-meters_per_carry_lag1,0.014216321254521574
-minutes_per_match_lag1,0.013300619741083394
-total_minutes_lag1,0.012830497283219949
-matches_started_ratio_lag1,0.01275767889195142
-tackles_missed_per_match_lag1,0.01270158206249706
-tackle_success_rate_lag1,0.01038333281514955
+carries_per_80min_lag1,4.733913436543099
+meters_per_80min_lag1,3.383148745327583
+offloads_per_80min_lag1,2.550231585463768
+meters_per_80min_lag2,2.0677698470413994
+tackles_broken_per_80min_lag1,1.4871681089284057
+penalties_conceded_per_80min_lag1,1.449356787097899
+line_breaks_per_80min_lag1,1.4289187203686757
+age_squared,1.4054030704277272
+position_3ème ligne,1.3955385532323337
+yellow_cards_lag1,1.1418144891462276
+bmi,0.9063060439514353
+has_red_or_orange_card_lag1,0.8191101788696152

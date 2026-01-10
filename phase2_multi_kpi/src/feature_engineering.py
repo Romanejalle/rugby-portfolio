@@ -1,6 +1,6 @@
 """
 Feature engineering module - Phase 2 Multi-KPI
-Creates features for predicting tackles and meters carried
+Creates features for predicting tackles and meters carried (per 80 minutes)
 """
 
 import pandas as pd
@@ -26,22 +26,22 @@ def get_position_group(position: str) -> str:
 def create_target_variables(df: pd.DataFrame) -> pd.DataFrame:
     """
     Create target variables for Phase 2:
-    - tackles_per_match
-    - meters_carried_per_match
+    - tackles_per_80min
+    - meters_per_80min
     """
     df = df.copy()
     
-    # Tackles per match
-    df['tackles_per_match'] = np.where(
-        df['matches_played'] > 0,
-        df['tackles_made'] / df['matches_played'],
+    # Tackles per 80 minutes
+    df['tackles_per_80min'] = np.where(
+        df['minutes_played'] > 0,
+        (df['tackles_made'] / df['minutes_played']) * 80,
         0
     )
     
-    # Meters carried per match (already in dataset as meters_carried)
-    df['meters_carried_per_match'] = np.where(
-        df['matches_played'] > 0,
-        df['meters_carried'] / df['matches_played'],
+    # Meters carried per 80 minutes
+    df['meters_per_80min'] = np.where(
+        df['minutes_played'] > 0,
+        (df['meters_carried'] / df['minutes_played']) * 80,
         0
     )
     
@@ -66,28 +66,30 @@ def create_lag_features(df: pd.DataFrame, player_name: str, season: str,
     
     lag1 = history.iloc[-1]
     
-    # Lag 1 features - TACKLES
-    features['tackles_per_match_lag1'] = lag1['tackles_made'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    # Lag 1 features - TACKLES (per 80min)
+    features['tackles_per_80min_lag1'] = (lag1['tackles_made'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
     features['tackle_success_rate_lag1'] = lag1['tackle_success_rate']
-    features['tackles_missed_per_match_lag1'] = (lag1['tackles_made'] / max(lag1['tackle_success_rate'], 0.01) - lag1['tackles_made']) / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    tackles_attempted_lag1 = (lag1['tackles_made'] / max(lag1['tackle_success_rate'], 0.01)) if lag1['tackle_success_rate'] > 0 else lag1['tackles_made']
+    tackles_missed_lag1 = tackles_attempted_lag1 - lag1['tackles_made']
+    features['tackles_missed_per_80min_lag1'] = (tackles_missed_lag1 / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
     
-    # Lag 1 features - METERS CARRIED
-    features['meters_carried_per_match_lag1'] = lag1['meters_carried'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
-    features['carries_per_match_lag1'] = lag1['carries'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
-    features['meters_per_carry_lag1'] = lag1['meters_carried'] / lag1['carries'] if lag1['carries'] > 0 else 0
-    features['line_breaks_per_match_lag1'] = lag1['line_breaks'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
-    features['tackles_broken_per_match_lag1'] = lag1['tackles_broken'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
-    features['offloads_per_match_lag1'] = lag1['offloads'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    # Lag 1 features - METERS CARRIED (per 80min)
+    features['meters_per_80min_lag1'] = (lag1['meters_carried'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
+    features['carries_per_80min_lag1'] = (lag1['carries'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
+    features['meters_per_carry_lag1'] = (lag1['meters_carried'] / lag1['carries']) if lag1['carries'] > 0 else 0
+    features['line_breaks_per_80min_lag1'] = (lag1['line_breaks'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
+    features['tackles_broken_per_80min_lag1'] = (lag1['tackles_broken'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
+    features['offloads_per_80min_lag1'] = (lag1['offloads'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
     
     # Playing time
-    features['minutes_per_match_lag1'] = lag1['minutes_played'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    features['minutes_per_match_lag1'] = (lag1['minutes_played'] / lag1['matches_played']) if lag1['matches_played'] > 0 else 0
     features['matches_played_lag1'] = lag1['matches_played']
-    features['matches_started_ratio_lag1'] = lag1['matches_started'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    features['matches_started_ratio_lag1'] = (lag1['matches_started'] / lag1['matches_played']) if lag1['matches_played'] > 0 else 0
     features['total_minutes_lag1'] = lag1['minutes_played']
     
-    # Defensive indicators
-    features['tries_per_match_lag1'] = lag1['tries'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
-    features['penalties_conceded_per_match_lag1'] = lag1['penalties_conceded'] / lag1['matches_played'] if lag1['matches_played'] > 0 else 0
+    # Defensive indicators (per 80min)
+    features['tries_per_80min_lag1'] = (lag1['tries'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
+    features['penalties_conceded_per_80min_lag1'] = (lag1['penalties_conceded'] / lag1['minutes_played'] * 80) if lag1['minutes_played'] > 0 else 0
     features['yellow_cards_lag1'] = lag1['yellow_cards']
     features['has_red_or_orange_card_lag1'] = 1 if (lag1['red_cards'] > 0 or lag1['orange_cards'] > 0) else 0
     
@@ -97,13 +99,13 @@ def create_lag_features(df: pd.DataFrame, player_name: str, season: str,
     # Lag 2 if available
     if len(history) >= 2:
         lag2 = history.iloc[-2]
-        features['tackles_per_match_lag2'] = lag2['tackles_made'] / lag2['matches_played'] if lag2['matches_played'] > 0 else 0
-        features['meters_carried_per_match_lag2'] = lag2['meters_carried'] / lag2['matches_played'] if lag2['matches_played'] > 0 else 0
-        features['tackles_trend'] = features['tackles_per_match_lag1'] - features['tackles_per_match_lag2']
-        features['meters_trend'] = features['meters_carried_per_match_lag1'] - features['meters_carried_per_match_lag2']
+        features['tackles_per_80min_lag2'] = (lag2['tackles_made'] / lag2['minutes_played'] * 80) if lag2['minutes_played'] > 0 else 0
+        features['meters_per_80min_lag2'] = (lag2['meters_carried'] / lag2['minutes_played'] * 80) if lag2['minutes_played'] > 0 else 0
+        features['tackles_trend'] = features['tackles_per_80min_lag1'] - features['tackles_per_80min_lag2']
+        features['meters_trend'] = features['meters_per_80min_lag1'] - features['meters_per_80min_lag2']
     else:
-        features['tackles_per_match_lag2'] = 0
-        features['meters_carried_per_match_lag2'] = 0
+        features['tackles_per_80min_lag2'] = 0
+        features['meters_per_80min_lag2'] = 0
         features['tackles_trend'] = 0
         features['meters_trend'] = 0
     
@@ -113,16 +115,16 @@ def create_lag_features(df: pd.DataFrame, player_name: str, season: str,
 def create_empty_lag_features() -> dict:
     """Empty lag features for players without history."""
     return {
-        'tackles_per_match_lag1': 0, 'tackle_success_rate_lag1': 0,
-        'tackles_missed_per_match_lag1': 0, 'meters_carried_per_match_lag1': 0,
-        'carries_per_match_lag1': 0, 'meters_per_carry_lag1': 0,
-        'line_breaks_per_match_lag1': 0, 'tackles_broken_per_match_lag1': 0,
-        'offloads_per_match_lag1': 0, 'minutes_per_match_lag1': 0,
+        'tackles_per_80min_lag1': 0, 'tackle_success_rate_lag1': 0,
+        'tackles_missed_per_80min_lag1': 0, 'meters_per_80min_lag1': 0,
+        'carries_per_80min_lag1': 0, 'meters_per_carry_lag1': 0,
+        'line_breaks_per_80min_lag1': 0, 'tackles_broken_per_80min_lag1': 0,
+        'offloads_per_80min_lag1': 0, 'minutes_per_match_lag1': 0,
         'matches_played_lag1': 0, 'matches_started_ratio_lag1': 0,
-        'total_minutes_lag1': 0, 'tries_per_match_lag1': 0,
-        'penalties_conceded_per_match_lag1': 0, 'yellow_cards_lag1': 0,
+        'total_minutes_lag1': 0, 'tries_per_80min_lag1': 0,
+        'penalties_conceded_per_80min_lag1': 0, 'yellow_cards_lag1': 0,
         'has_red_or_orange_card_lag1': 0, 'points_per_80min_lag1': 0,
-        'tackles_per_match_lag2': 0, 'meters_carried_per_match_lag2': 0,
+        'tackles_per_80min_lag2': 0, 'meters_per_80min_lag2': 0,
         'tackles_trend': 0, 'meters_trend': 0
     }
 
@@ -163,15 +165,16 @@ def engineer_features(train_df: pd.DataFrame, test_df: pd.DataFrame,
     """
     print(f"\nEngineering features for target: {target}...")
     
+    # Create targets (per 80min)
     full_df = create_target_variables(full_df)
     
     # Determine target variable
     if target == 'tackles':
-        target_col = 'tackles_per_match'
+        target_col = 'tackles_per_80min'
     elif target == 'meters':
-        target_col = 'meters_carried_per_match'
+        target_col = 'meters_per_80min'
     else:
-        raise ValueError(f"Unknown target: {target}")
+        raise ValueError(f"Unknown target: {target}. Must be 'tackles' or 'meters'")
     
     # Process training data
     print("  Processing training data...")
@@ -183,6 +186,15 @@ def engineer_features(train_df: pd.DataFrame, test_df: pd.DataFrame,
         
         lag_feats = create_lag_features(row, player_name, season, full_df)
         
+        # Calculate target for this row
+        if row['minutes_played'] > 0:
+            if target == 'tackles':
+                target_value = (row['tackles_made'] / row['minutes_played']) * 80
+            else:  # meters
+                target_value = (row['meters_carried'] / row['minutes_played']) * 80
+        else:
+            target_value = 0
+        
         features = {
             'player_name': player_name,
             'season': season,
@@ -190,10 +202,7 @@ def engineer_features(train_df: pd.DataFrame, test_df: pd.DataFrame,
             'position': row['position'],
             'height_cm': row['height_cm'],
             'weight_kg': row['weight_kg'],
-            target_col: row[target_col] if target_col in row else (
-                row['tackles_made'] / row['matches_played'] if target == 'tackles' and row['matches_played'] > 0 else
-                row['meters_carried'] / row['matches_played'] if target == 'meters' and row['matches_played'] > 0 else 0
-            )
+            target_col: target_value
         }
         features.update(lag_feats)
         train_features.append(features)
@@ -210,6 +219,15 @@ def engineer_features(train_df: pd.DataFrame, test_df: pd.DataFrame,
         
         lag_feats = create_lag_features(row, player_name, season, full_df)
         
+        # Calculate target for this row
+        if row['minutes_played'] > 0:
+            if target == 'tackles':
+                target_value = (row['tackles_made'] / row['minutes_played']) * 80
+            else:  # meters
+                target_value = (row['meters_carried'] / row['minutes_played']) * 80
+        else:
+            target_value = 0
+        
         features = {
             'player_name': player_name,
             'season': season,
@@ -217,10 +235,7 @@ def engineer_features(train_df: pd.DataFrame, test_df: pd.DataFrame,
             'position': row['position'],
             'height_cm': row['height_cm'],
             'weight_kg': row['weight_kg'],
-            target_col: row[target_col] if target_col in row else (
-                row['tackles_made'] / row['matches_played'] if target == 'tackles' and row['matches_played'] > 0 else
-                row['meters_carried'] / row['matches_played'] if target == 'meters' and row['matches_played'] > 0 else 0
-            )
+            target_col: target_value
         }
         features.update(lag_feats)
         test_features.append(features)
@@ -272,7 +287,7 @@ def split_by_position_group(df: pd.DataFrame) -> Dict[str, pd.DataFrame]:
 
 def get_group_features(df: pd.DataFrame, group: str) -> list:
     """Get feature columns for a position group."""
-    exclude = ['player_name', 'season', 'tackles_per_match', 'meters_carried_per_match', 
+    exclude = ['player_name', 'season', 'tackles_per_80min', 'meters_per_80min', 
                'position', 'position_group']
     all_features = [col for col in df.columns if col not in exclude]
     

@@ -1,0 +1,19 @@
+{
+  "target": "meters",
+  "group": "backs",
+  "initial_features": 39,
+  "final_features": 13,
+  "model_version": "optimized",
+  "metrics_before_optimization": {
+    "test_r2": 0.5929078440211021,
+    "cv_r2_mean": 0.5250208781323967,
+    "cv_r2_std": 0.09607689164788867,
+    "overfitting_gap": 0.2861064807174273
+  },
+  "metrics_after_optimization": {
+    "test_r2": 0.5563548498195441,
+    "cv_r2_mean": 0.5253423750580976,
+    "cv_r2_std": 0.07521423269663269,
+    "overfitting_gap": 0.3171254993533883
+  }
+}

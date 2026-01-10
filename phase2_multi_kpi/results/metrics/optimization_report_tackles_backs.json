@@ -1,0 +1,19 @@
+{
+  "target": "tackles",
+  "group": "backs",
+  "initial_features": 39,
+  "final_features": 13,
+  "model_version": "optimized",
+  "metrics_before_optimization": {
+    "test_r2": 0.6804670566598856,
+    "cv_r2_mean": 0.4359890920882976,
+    "cv_r2_std": 0.17792860351130807,
+    "overfitting_gap": 0.2963355235239675
+  },
+  "metrics_after_optimization": {
+    "test_r2": 0.699526099703651,
+    "cv_r2_mean": 0.474515391641613,
+    "cv_r2_std": 0.24193173791999448,
+    "overfitting_gap": 0.2698657085197299
+  }
+}

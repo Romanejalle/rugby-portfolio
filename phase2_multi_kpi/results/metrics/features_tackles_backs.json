@@ -1,0 +1,15 @@
+[
+  "tackles_missed_per_80min_lag1",
+  "meters_per_carry_lag1",
+  "tackles_trend",
+  "height_cm",
+  "total_minutes_lag1",
+  "tackle_success_rate_lag1",
+  "position_Centre",
+  "matches_started_ratio_lag1",
+  "tackles_broken_per_80min_lag1",
+  "line_breaks_per_80min_lag1",
+  "bmi",
+  "meters_trend",
+  "penalties_conceded_per_80min_lag1"
+]

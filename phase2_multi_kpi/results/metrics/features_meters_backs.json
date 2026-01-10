@@ -1,0 +1,15 @@
+[
+  "meters_per_80min_lag1",
+  "meters_per_carry_lag1",
+  "carries_per_80min_lag1",
+  "points_per_80min_lag1",
+  "line_breaks_per_80min_lag1",
+  "penalties_conceded_per_80min_lag1",
+  "tackles_per_80min_lag1",
+  "height_cm",
+  "age",
+  "matches_played_lag1",
+  "tackles_trend",
+  "tackles_missed_per_80min_lag1",
+  "years_experience"
+]

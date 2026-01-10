@@ -1,0 +1,14 @@
+[
+  "tackles_per_80min_lag1",
+  "tackles_missed_per_80min_lag1",
+  "weight_kg",
+  "bmi",
+  "meters_trend",
+  "tackles_trend",
+  "meters_per_carry_lag1",
+  "tackles_per_80min_lag2",
+  "meters_per_80min_lag2",
+  "carries_per_80min_lag1",
+  "minutes_per_match_lag1",
+  "offloads_per_80min_lag1"
+]

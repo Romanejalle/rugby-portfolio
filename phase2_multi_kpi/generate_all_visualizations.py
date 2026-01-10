@@ -1,245 +1,188 @@
 """
-Generate all visualizations for Phase 2 - Multi-KPI Prediction
+Generate All Visualizations for Phase 2 - Tackles & Meters Prediction
+======================================================================
 
-Generates publication-quality figures for:
-- Tackles prediction (forwards & backs)
-- Meters prediction (forwards & backs)
-- Comparative analysis
+Automatically loads all saved results and generates publication-quality figures.
 
-Author: Romane Jalle
-Date: January 2026
+Required files (in results/metrics/):
+- model_comparison_{target}_{group}.csv (8 files)
+- optimization_report_{target}_{group}.json (8 files)
+- predictions_{target}_{group}_fold2.csv (8 files)
+- feature_importance_{target}_{group}.csv (8 files)
+- phase2_final_metrics.csv
+
+Output: All figures saved to results/figures/
+
 """
 
 import sys
-sys.path.insert(0, '.')
-
 from pathlib import Path
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
 import json
 
-from src.visualization import (
+# Add src to path
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
+
+from visualization import (
+    plot_model_comparison_4models,
+    plot_feature_selection_impact,
     plot_predictions_vs_actual,
     plot_residuals_analysis,
     plot_feature_importance,
-    plot_kpi_comparison,
-    plot_phase2_summary_dashboard,
+    plot_summary_dashboard_phase2,
     FIGURES_DIR
 )
 
+# Paths
+METRICS_DIR = Path(__file__).parent / 'results' / 'metrics'
+
 print("="*80)
-print("PHASE 2 - VISUALIZATION GENERATION")
+print("GENERATE ALL VISUALIZATIONS - PHASE 2")
 print("="*80)
-print(f"\nOutput directory: {FIGURES_DIR}")
-
-METRICS_DIR = Path('results/metrics')
+print(f"\nLoading data from: {METRICS_DIR}")
+print(f"Saving figures to: {FIGURES_DIR}\n")
 
 # ============================================================================
-# LOAD METRICS AND PREDICTIONS
+# LOAD ALL DATA
 # ============================================================================
 
-print("\n" + "="*80)
-print("LOADING METRICS AND PREDICTIONS")
+print("[1/5] Loading data files...")
+
+try:
+    # Model comparisons (8 files)
+    model_comparisons = {}
+    for target in ['tackles', 'meters']:
+        for group in ['forwards', 'backs']:
+            key = f'{target}_{group}'
+            model_comparisons[key] = pd.read_csv(METRICS_DIR / f'model_comparison_{key}.csv')
+    print("  ✓ Model comparison files loaded (8 files)")
+    
+    # Optimization reports (8 files)
+    opt_reports = {}
+    for target in ['tackles', 'meters']:
+        for group in ['forwards', 'backs']:
+            key = f'{target}_{group}'
+            with open(METRICS_DIR / f'optimization_report_{key}.json', 'r') as f:
+                opt_reports[key] = json.load(f)
+    print("  ✓ Optimization reports loaded (8 files)")
+    
+    # Predictions (8 files)
+    predictions = {}
+    for target in ['tackles', 'meters']:
+        for group in ['forwards', 'backs']:
+            key = f'{target}_{group}'
+            predictions[key] = pd.read_csv(METRICS_DIR / f'predictions_{key}_fold2.csv')
+    print("  ✓ Predictions files loaded (8 files)")
+    
+    # Feature importance (8 files)
+    feature_importance = {}
+    for target in ['tackles', 'meters']:
+        for group in ['forwards', 'backs']:
+            key = f'{target}_{group}'
+            feature_importance[key] = pd.read_csv(METRICS_DIR / f'feature_importance_{key}.csv')
+    print("  ✓ Feature importance files loaded (8 files)")
+    
+    # Final metrics
+    final_metrics = pd.read_csv(METRICS_DIR / 'phase2_final_metrics.csv')
+    print("  ✓ Final metrics loaded")
+    
+except FileNotFoundError as e:
+    print(f"\n❌ ERROR: Missing file - {e}")
+    print("\nMake sure you've run train_phase2.py first!")
+    sys.exit(1)
+
+print("\n✓ All data files loaded successfully (33 files)\n")
+
+# ============================================================================
+# GENERATE VISUALIZATIONS
+# ============================================================================
+
 print("="*80)
-
-# Load tackles metrics
-with open(METRICS_DIR / 'tackles_training_report.json', 'r') as f:
-    tackles_report = json.load(f)
-
-tackles_metrics = {
-    'forwards': tackles_report['forwards']['metrics'],
-    'backs': tackles_report['backs']['metrics']
-}
-
-# Load meters metrics
-with open(METRICS_DIR / 'meters_training_report.json', 'r') as f:
-    meters_report = json.load(f)
-
-meters_metrics = {
-    'forwards': meters_report['forwards']['metrics'],
-    'backs': meters_report['backs']['metrics']
-}
-
-print("✓ Metrics loaded")
-
-# Load predictions
-tackles_pred_fwd = pd.read_csv(METRICS_DIR / 'predictions_tackles_forwards_fold2.csv')
-tackles_pred_bck = pd.read_csv(METRICS_DIR / 'predictions_tackles_backs_fold2.csv')
-meters_pred_fwd = pd.read_csv(METRICS_DIR / 'predictions_meters_forwards_fold2.csv')
-meters_pred_bck = pd.read_csv(METRICS_DIR / 'predictions_meters_backs_fold2.csv')
-
-print("✓ Predictions loaded")
-
-# Load feature importance
-tackles_imp_fwd = pd.read_csv(METRICS_DIR / 'feature_importance_tackles_forwards.csv')
-tackles_imp_bck = pd.read_csv(METRICS_DIR / 'feature_importance_tackles_backs.csv')
-meters_imp_fwd = pd.read_csv(METRICS_DIR / 'feature_importance_meters_forwards.csv')
-meters_imp_bck = pd.read_csv(METRICS_DIR / 'feature_importance_meters_backs.csv')
-
-print("✓ Feature importance loaded")
-
-# ============================================================================
-# GENERATE TACKLES VISUALIZATIONS
-# ============================================================================
-
-print("\n" + "="*80)
-print("GENERATING TACKLES VISUALIZATIONS")
-print("="*80)
-
-# 1. Predictions vs Actual - Forwards
-print("\n[1/8] Tackles Forwards: Predictions vs Actual...")
-fig = plot_predictions_vs_actual(
-    tackles_pred_fwd['y_true'].values,
-    tackles_pred_fwd['y_pred'].values,
-    "Tackles",
-    "forwards"
-)
-fig.savefig(FIGURES_DIR / 'tackles_predictions_vs_actual_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_predictions_vs_actual_forwards.png")
-
-# 2. Predictions vs Actual - Backs
-print("\n[2/8] Tackles Backs: Predictions vs Actual...")
-fig = plot_predictions_vs_actual(
-    tackles_pred_bck['y_true'].values,
-    tackles_pred_bck['y_pred'].values,
-    "Tackles",
-    "backs"
-)
-fig.savefig(FIGURES_DIR / 'tackles_predictions_vs_actual_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_predictions_vs_actual_backs.png")
-
-# 3. Residuals Analysis - Forwards
-print("\n[3/8] Tackles Forwards: Residuals Analysis...")
-fig = plot_residuals_analysis(
-    tackles_pred_fwd['y_true'].values,
-    tackles_pred_fwd['y_pred'].values,
-    "Tackles",
-    "forwards"
-)
-fig.savefig(FIGURES_DIR / 'tackles_residuals_analysis_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_residuals_analysis_forwards.png")
-
-# 4. Residuals Analysis - Backs
-print("\n[4/8] Tackles Backs: Residuals Analysis...")
-fig = plot_residuals_analysis(
-    tackles_pred_bck['y_true'].values,
-    tackles_pred_bck['y_pred'].values,
-    "Tackles",
-    "backs"
-)
-fig.savefig(FIGURES_DIR / 'tackles_residuals_analysis_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_residuals_analysis_backs.png")
-
-# 5. Feature Importance - Forwards
-print("\n[5/8] Tackles Forwards: Feature Importance...")
-fig = plot_feature_importance(tackles_imp_fwd, "Tackles", "forwards", top_n=12)
-fig.savefig(FIGURES_DIR / 'tackles_feature_importance_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_feature_importance_forwards.png")
-
-# 6. Feature Importance - Backs
-print("\n[6/8] Tackles Backs: Feature Importance...")
-fig = plot_feature_importance(tackles_imp_bck, "Tackles", "backs", top_n=12)
-fig.savefig(FIGURES_DIR / 'tackles_feature_importance_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: tackles_feature_importance_backs.png")
-
-# ============================================================================
-# GENERATE METERS VISUALIZATIONS
-# ============================================================================
-
-print("\n" + "="*80)
-print("GENERATING METERS VISUALIZATIONS")
+print("GENERATING VISUALIZATIONS")
 print("="*80)
 
-# 7. Predictions vs Actual - Forwards
-print("\n[1/8] Meters Forwards: Predictions vs Actual...")
-fig = plot_predictions_vs_actual(
-    meters_pred_fwd['y_true'].values,
-    meters_pred_fwd['y_pred'].values,
-    "Meters",
-    "forwards"
-)
-fig.savefig(FIGURES_DIR / 'meters_predictions_vs_actual_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_predictions_vs_actual_forwards.png")
+figure_count = 0
 
-# 8. Predictions vs Actual - Backs
-print("\n[2/8] Meters Backs: Predictions vs Actual...")
-fig = plot_predictions_vs_actual(
-    meters_pred_bck['y_true'].values,
-    meters_pred_bck['y_pred'].values,
-    "Meters",
-    "backs"
-)
-fig.savefig(FIGURES_DIR / 'meters_predictions_vs_actual_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_predictions_vs_actual_backs.png")
+# ------------------------------------------------------------------------
+# 1-8. Model Comparison (4 models) - ONE PER TARGET-GROUP
+# ------------------------------------------------------------------------
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        figure_count += 1
+        key = f'{target}_{group}'
+        print(f"\n[{figure_count}/21] Creating model comparison ({target} - {group})...")
+        plot_model_comparison_4models(model_comparisons[key], target, group)
 
-# 9. Residuals Analysis - Forwards
-print("\n[3/8] Meters Forwards: Residuals Analysis...")
-fig = plot_residuals_analysis(
-    meters_pred_fwd['y_true'].values,
-    meters_pred_fwd['y_pred'].values,
-    "Meters",
-    "forwards"
-)
-fig.savefig(FIGURES_DIR / 'meters_residuals_analysis_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_residuals_analysis_forwards.png")
+# ------------------------------------------------------------------------
+# 9-16. Feature Selection Impact - ONE PER TARGET-GROUP
+# ------------------------------------------------------------------------
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        figure_count += 1
+        key = f'{target}_{group}'
+        print(f"\n[{figure_count}/21] Creating feature selection impact ({target} - {group})...")
+        plot_feature_selection_impact(opt_reports[key], target, group)
 
-# 10. Residuals Analysis - Backs
-print("\n[4/8] Meters Backs: Residuals Analysis...")
-fig = plot_residuals_analysis(
-    meters_pred_bck['y_true'].values,
-    meters_pred_bck['y_pred'].values,
-    "Meters",
-    "backs"
-)
-fig.savefig(FIGURES_DIR / 'meters_residuals_analysis_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_residuals_analysis_backs.png")
+# ------------------------------------------------------------------------
+# 17-24. Predictions vs Actual - ONE PER TARGET-GROUP
+# ------------------------------------------------------------------------
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        figure_count += 1
+        key = f'{target}_{group}'
+        print(f"\n[{figure_count}/21] Creating predictions vs actual ({target} - {group})...")
+        
+        # Get metrics
+        row = final_metrics[(final_metrics['Target'] == target) & 
+                           (final_metrics['Group'] == group)].iloc[0]
+        
+        plot_predictions_vs_actual(
+            y_true=predictions[key]['y_true'].values,
+            y_pred=predictions[key]['y_pred'].values,
+            target=target,
+            group=group,
+            test_r2=row['Test_R2'],
+            test_mae=row['Test_MAE']
+        )
 
-# 11. Feature Importance - Forwards
-print("\n[5/8] Meters Forwards: Feature Importance...")
-fig = plot_feature_importance(meters_imp_fwd, "Meters", "forwards", top_n=12)
-fig.savefig(FIGURES_DIR / 'meters_feature_importance_forwards.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_feature_importance_forwards.png")
+# ------------------------------------------------------------------------
+# 25-32. Residuals Analysis - ONE PER TARGET-GROUP
+# ------------------------------------------------------------------------
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        figure_count += 1
+        key = f'{target}_{group}'
+        print(f"\n[{figure_count}/21] Creating residuals analysis ({target} - {group})...")
+        plot_residuals_analysis(
+            y_true=predictions[key]['y_true'].values,
+            y_pred=predictions[key]['y_pred'].values,
+            target=target,
+            group=group
+        )
 
-# 12. Feature Importance - Backs
-print("\n[6/8] Meters Backs: Feature Importance...")
-fig = plot_feature_importance(meters_imp_bck, "Meters", "backs", top_n=12)
-fig.savefig(FIGURES_DIR / 'meters_feature_importance_backs.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: meters_feature_importance_backs.png")
+# ------------------------------------------------------------------------
+# 33-40. Feature Importance - ONE PER TARGET-GROUP
+# ------------------------------------------------------------------------
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        figure_count += 1
+        key = f'{target}_{group}'
+        print(f"\n[{figure_count}/21] Creating feature importance ({target} - {group})...")
+        
+        # Determine top_n based on final features
+        row = final_metrics[(final_metrics['Target'] == target) & 
+                           (final_metrics['Group'] == group)].iloc[0]
+        top_n = row['N_Features_Final']
+        
+        plot_feature_importance(feature_importance[key], target, group, top_n=top_n)
 
-# ============================================================================
-# GENERATE COMPARATIVE VISUALIZATIONS
-# ============================================================================
-
-print("\n" + "="*80)
-print("GENERATING COMPARATIVE VISUALIZATIONS")
-print("="*80)
-
-# 13. KPI Comparison
-print("\n[1/2] KPI Comparison (Tackles vs Meters)...")
-fig = plot_kpi_comparison(tackles_metrics, meters_metrics)
-fig.savefig(FIGURES_DIR / 'kpi_comparison.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: kpi_comparison.png")
-
-# 14. Phase 2 Summary Dashboard
-print("\n[2/2] Phase 2 Summary Dashboard...")
-fig = plot_phase2_summary_dashboard(tackles_metrics, meters_metrics)
-fig.savefig(FIGURES_DIR / 'phase2_summary_dashboard.png', dpi=300, bbox_inches='tight')
-plt.close(fig)
-print("✓ Saved: phase2_summary_dashboard.png")
+# ------------------------------------------------------------------------
+# 41. Summary Dashboard
+# ------------------------------------------------------------------------
+figure_count += 1
+print(f"\n[{figure_count}/{figure_count}] Creating summary dashboard...")
+plot_summary_dashboard_phase2(final_metrics)
 
 # ============================================================================
 # SUMMARY
@@ -249,30 +192,44 @@ print("\n" + "="*80)
 print("VISUALIZATION GENERATION COMPLETE")
 print("="*80)
 
-figure_count = len(list(FIGURES_DIR.glob('*.png')))
-print(f"\nGenerated {figure_count} figures in {FIGURES_DIR}/")
+print(f"\nAll figures saved to: {FIGURES_DIR}")
 
-print("\nFigures generated:")
-print("\nTACKLES (6 figures):")
-print("  - tackles_predictions_vs_actual_forwards.png")
-print("  - tackles_predictions_vs_actual_backs.png")
-print("  - tackles_residuals_analysis_forwards.png")
-print("  - tackles_residuals_analysis_backs.png")
-print("  - tackles_feature_importance_forwards.png")
-print("  - tackles_feature_importance_backs.png")
+print("\nGenerated files (33 figures):")
 
-print("\nMETERS (6 figures):")
-print("  - meters_predictions_vs_actual_forwards.png")
-print("  - meters_predictions_vs_actual_backs.png")
-print("  - meters_residuals_analysis_forwards.png")
-print("  - meters_residuals_analysis_backs.png")
-print("  - meters_feature_importance_forwards.png")
-print("  - meters_feature_importance_backs.png")
+count = 1
+print("\nModel Comparison (8 figures):")
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        print(f"  {count:2d}. model_comparison_{target}_{group}.png")
+        count += 1
 
-print("\nCOMPARATIVE (2 figures):")
-print("  - kpi_comparison.png")
-print("  - phase2_summary_dashboard.png")
+print("\nFeature Selection Impact (8 figures):")
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        print(f"  {count:2d}. feature_selection_impact_{target}_{group}.png")
+        count += 1
+
+print("\nPredictions vs Actual (8 figures):")
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        print(f"  {count:2d}. predictions_vs_actual_{target}_{group}.png")
+        count += 1
+
+print("\nResiduals Analysis (8 figures):")
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        print(f"  {count:2d}. residuals_analysis_{target}_{group}.png")
+        count += 1
+
+print("\nFeature Importance (8 figures):")
+for target in ['tackles', 'meters']:
+    for group in ['forwards', 'backs']:
+        print(f"  {count:2d}. feature_importance_{target}_{group}.png")
+        count += 1
+
+print("\nSummary (1 figure):")
+print(f"  {count:2d}. phase2_summary_dashboard.png")
+
+print("\n✓ Ready for inclusion in thesis report")
 
 print("\n" + "="*80)
-print("All visualizations ready for thesis/presentation!")
-print("="*80)

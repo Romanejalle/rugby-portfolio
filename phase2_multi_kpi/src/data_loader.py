@@ -129,17 +129,16 @@ def create_temporal_splits(df: pd.DataFrame) -> Dict[str, Tuple[pd.DataFrame, pd
     
     train_fold2 = pd.concat([train_2022, train_2023], ignore_index=True)
     
-    # Test: 2024-25 (only players in 2023-24)
+    # Test: 2024-25 (only players in the training set)
     test_fold2_all = df[df['season'] == '2024-2025'].copy()
-    players_2023 = set(df[df['season'] == '2023-2024']['player_name'].unique())
-    test_fold2 = test_fold2_all[test_fold2_all['player_name'].isin(players_2023)].copy()
+    train_players2 = set(train_fold2['player_name'].unique())
+    test_fold2 = test_fold2_all[test_fold2_all['player_name'].isin(train_players2)].copy()  # ← CORRIGÉ ICI
     
     excluded_fold2 = len(test_fold2_all) - len(test_fold2)
     splits['fold2'] = (train_fold2, test_fold2)
     print(f"  Fold 2: Train {len(train_fold2)} (2022-23 + 2023-24) → Test {len(test_fold2)} (excluded {excluded_fold2} without history)")
     
     return splits
-
 
 def get_player_history(df: pd.DataFrame, player_name: str, season: str) -> pd.DataFrame:
     """

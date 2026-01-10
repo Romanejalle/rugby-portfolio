@@ -1,0 +1,171 @@
+{
+  "timestamp": "2026-01-10 11:11:19",
+  "phase": "Phase 2 - Tackles & Meters Prediction",
+  "fold": "Fold 2",
+  "train_seasons": [
+    "2022-2023",
+    "2023-2024"
+  ],
+  "test_season": "2024-2025",
+  "methodology": "Workshop 11 compliant: 4-model comparison + feature selection optimization",
+  "targets": {
+    "tackles": {
+      "forwards": {
+        "best_model": "Random Forest",
+        "model_version": "optimized",
+        "n_features_initial": 39,
+        "n_features_final": 12,
+        "selected_features": [
+          "tackles_per_80min_lag1",
+          "tackles_missed_per_80min_lag1",
+          "weight_kg",
+          "bmi",
+          "meters_trend",
+          "tackles_trend",
+          "meters_per_carry_lag1",
+          "tackles_per_80min_lag2",
+          "meters_per_80min_lag2",
+          "carries_per_80min_lag1",
+          "minutes_per_match_lag1",
+          "offloads_per_80min_lag1"
+        ],
+        "metrics_final": {
+          "model_name": "Random Forest",
+          "train_r2": 0.8350891023399842,
+          "cv_r2_mean": 0.09355866581402814,
+          "cv_r2_std": 0.35461200402942916,
+          "test_r2": 0.3593675128392756,
+          "train_mae": 0.7405133187593829,
+          "test_mae": 1.4686335895803517,
+          "train_rmse": 0.9194723388907006,
+          "test_rmse": 1.728186942946189,
+          "overfitting_gap": 0.47572158950070864
+        },
+        "all_models_tested": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Random Forest",
+          "XGBoost"
+        ]
+      },
+      "backs": {
+        "best_model": "XGBoost",
+        "model_version": "optimized",
+        "n_features_initial": 39,
+        "n_features_final": 13,
+        "selected_features": [
+          "tackles_missed_per_80min_lag1",
+          "meters_per_carry_lag1",
+          "tackles_trend",
+          "height_cm",
+          "total_minutes_lag1",
+          "tackle_success_rate_lag1",
+          "position_Centre",
+          "matches_started_ratio_lag1",
+          "tackles_broken_per_80min_lag1",
+          "line_breaks_per_80min_lag1",
+          "bmi",
+          "meters_trend",
+          "penalties_conceded_per_80min_lag1"
+        ],
+        "metrics_final": {
+          "model_name": "XGBoost",
+          "train_r2": 0.9693918082233809,
+          "cv_r2_mean": 0.474515391641613,
+          "cv_r2_std": 0.24193173791999448,
+          "test_r2": 0.699526099703651,
+          "train_mae": 0.29147694009504405,
+          "test_mae": 1.097304836709595,
+          "train_rmse": 0.3666920066184979,
+          "test_rmse": 1.3064635848493993,
+          "overfitting_gap": 0.2698657085197299
+        },
+        "all_models_tested": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Random Forest",
+          "XGBoost"
+        ]
+      }
+    },
+    "meters": {
+      "forwards": {
+        "best_model": "Ridge Regression",
+        "model_version": "optimized",
+        "n_features_initial": 39,
+        "n_features_final": 12,
+        "selected_features": [
+          "carries_per_80min_lag1",
+          "meters_per_80min_lag1",
+          "offloads_per_80min_lag1",
+          "meters_per_80min_lag2",
+          "penalties_conceded_per_80min_lag1",
+          "tackles_broken_per_80min_lag1",
+          "yellow_cards_lag1",
+          "line_breaks_per_80min_lag1",
+          "position_3\u00e8me ligne",
+          "has_red_or_orange_card_lag1",
+          "age_squared",
+          "bmi"
+        ],
+        "metrics_final": {
+          "model_name": "Ridge Regression",
+          "train_r2": 0.7984635928430366,
+          "cv_r2_mean": 0.642996850468279,
+          "cv_r2_std": 0.15816200376384829,
+          "test_r2": 0.4927929612585058,
+          "train_mae": 5.154127653996748,
+          "test_mae": 7.555399294813591,
+          "train_rmse": 6.403170192318284,
+          "test_rmse": 9.81114023972281,
+          "overfitting_gap": 0.3056706315845308
+        },
+        "all_models_tested": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Random Forest",
+          "XGBoost"
+        ]
+      },
+      "backs": {
+        "best_model": "Random Forest",
+        "model_version": "optimized",
+        "n_features_initial": 39,
+        "n_features_final": 13,
+        "selected_features": [
+          "meters_per_80min_lag1",
+          "meters_per_carry_lag1",
+          "carries_per_80min_lag1",
+          "points_per_80min_lag1",
+          "line_breaks_per_80min_lag1",
+          "penalties_conceded_per_80min_lag1",
+          "tackles_per_80min_lag1",
+          "height_cm",
+          "age",
+          "matches_played_lag1",
+          "tackles_trend",
+          "tackles_missed_per_80min_lag1",
+          "years_experience"
+        ],
+        "metrics_final": {
+          "model_name": "Random Forest",
+          "train_r2": 0.8734803491729324,
+          "cv_r2_mean": 0.5253423750580976,
+          "cv_r2_std": 0.07521423269663269,
+          "test_r2": 0.5563548498195441,
+          "train_mae": 6.054361953540821,
+          "test_mae": 12.063235576090447,
+          "train_rmse": 9.32412732228743,
+          "test_rmse": 15.536579187627956,
+          "overfitting_gap": 0.3171254993533883
+        },
+        "all_models_tested": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Random Forest",
+          "XGBoost"
+        ]
+      }
+    }
+  }
+}
