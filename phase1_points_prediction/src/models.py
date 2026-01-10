@@ -225,8 +225,8 @@ def evaluate_model(model, X_train, y_train, X_test, y_test, model_name, cv_folds
     cv_std = cv_scores.std()
     
     # Predictions for MAE/RMSE
-    y_train_pred = model.predict(X_train)
-    y_test_pred = model.predict(X_test)
+    y_train_pred = np.clip(model.predict(X_train), 0, None)
+    y_test_pred = np.clip(model.predict(X_test), 0, None)
     
     train_mae = np.mean(np.abs(y_train - y_train_pred))
     test_mae = np.mean(np.abs(y_test - y_test_pred))

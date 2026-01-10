@@ -17,9 +17,9 @@ import joblib
 import json
 from datetime import datetime
 
-from data_loader import load_and_split_data, load_raw_data, clean_data
-from feature_engineering import engineer_features, split_by_position_group, get_group_features
-from models import train_all_models
+from src.data_loader import load_and_split_data, load_raw_data, clean_data
+from src.feature_engineering import engineer_features, split_by_position_group, get_group_features
+from src.models import train_all_models
 from sklearn.ensemble import RandomForestRegressor
 
 # Directories
@@ -255,8 +255,8 @@ for group in ['forwards', 'backs']:
     X_test_final = test_group[final_features].values
     X_train_scaled = final_scaler.transform(X_train_final)
     X_test_scaled = final_scaler.transform(X_test_final)
-    y_pred_train = final_model.predict(X_train_scaled)
-    y_pred_test = final_model.predict(X_test_scaled)
+    y_pred_train = np.clip(final_model.predict(X_train_scaled), 0, None)
+    y_pred_test = np.clip(final_model.predict(X_test_scaled), 0, None)
     
     # Feature importance for final model
     if model_version == "optimized":

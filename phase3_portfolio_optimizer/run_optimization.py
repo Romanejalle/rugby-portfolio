@@ -11,9 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, 'src')
 
-from data_loader import prepare_portfolio_data
-from optimizer import run_all_optimizations, compare_strategies, get_team_composition
-from visualization import (
+from src.data_loader import prepare_portfolio_data
+from src.optimizer import run_all_optimizations, compare_strategies, get_team_composition
+from src.visualization import (
     plot_strategy_comparison,
     plot_overlap_analysis,
     plot_efficient_frontier,

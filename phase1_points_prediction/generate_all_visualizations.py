@@ -12,7 +12,7 @@ import json
 
 sys.path.insert(0, 'src')
 
-from visualization import (
+from src.visualization import (
     plot_model_comparison,
     plot_feature_selection_impact,
     plot_predictions_vs_actual,
@@ -158,5 +158,4 @@ print("  9. feature_importance_forwards.png")
 print(" 10. feature_importance_backs.png")
 print(" 11. phase1_summary_dashboard.png")
 
-print("\n✓ Ready for thesis inclusion")
 print("="*70)

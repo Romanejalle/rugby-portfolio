@@ -24,7 +24,7 @@ import json
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
-from visualization import (
+from src.visualization import (
     plot_model_comparison_4models,
     plot_feature_selection_impact,
     plot_predictions_vs_actual,
