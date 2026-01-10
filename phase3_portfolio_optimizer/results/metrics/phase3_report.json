@@ -1,0 +1,83 @@
+{
+  "ml_predictions": {
+    "SAFE": {
+      "strategy": "SAFE",
+      "total_performance": 9.331102125612238,
+      "total_risk": 0.9284170028602178,
+      "sharpe_ratio": 9.943449550862578,
+      "n_players": 23
+    },
+    "BALANCED": {
+      "strategy": "BALANCED",
+      "total_performance": 11.256354029478347,
+      "total_risk": 1.1409281374006557,
+      "sharpe_ratio": 9.780240541256171,
+      "n_players": 23
+    },
+    "AGGRESSIVE": {
+      "strategy": "AGGRESSIVE",
+      "total_performance": 13.867091929910261,
+      "total_risk": 2.4135537571128203,
+      "sharpe_ratio": 5.721800842755033,
+      "n_players": 23
+    }
+  },
+  "true_values": {
+    "SAFE": {
+      "strategy": "SAFE",
+      "total_performance": 7.859359999888778,
+      "total_risk": 0.9284170028602178,
+      "sharpe_ratio": 8.375125318418247,
+      "n_players": 23
+    },
+    "BALANCED": {
+      "strategy": "BALANCED",
+      "total_performance": 9.99099668649747,
+      "total_risk": 1.191033581961919,
+      "sharpe_ratio": 8.318665553195373,
+      "n_players": 23
+    },
+    "AGGRESSIVE": {
+      "strategy": "AGGRESSIVE",
+      "total_performance": 12.302834870278506,
+      "total_risk": 2.2473354152909706,
+      "sharpe_ratio": 5.450158087690602,
+      "n_players": 23
+    }
+  },
+  "overlap_analysis": [
+    {
+      "strategy": "SAFE",
+      "overlap": 23,
+      "overlap_pct": 100.0,
+      "only_ml": 0,
+      "only_true": 0,
+      "perf_ml": 9.331102125612238,
+      "perf_true": 7.859359999888778,
+      "risk_ml": 0.9284170028602178,
+      "risk_true": 0.9284170028602178
+    },
+    {
+      "strategy": "BALANCED",
+      "overlap": 20,
+      "overlap_pct": 86.95652173913044,
+      "only_ml": 3,
+      "only_true": 3,
+      "perf_ml": 11.256354029478347,
+      "perf_true": 9.99099668649747,
+      "risk_ml": 1.1409281374006557,
+      "risk_true": 1.191033581961919
+    },
+    {
+      "strategy": "AGGRESSIVE",
+      "overlap": 11,
+      "overlap_pct": 47.82608695652174,
+      "only_ml": 12,
+      "only_true": 12,
+      "perf_ml": 13.867091929910261,
+      "perf_true": 12.302834870278506,
+      "risk_ml": 2.4135537571128203,
+      "risk_true": 2.2473354152909706
+    }
+  ]
+}
