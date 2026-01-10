@@ -62,7 +62,7 @@ def run_phase1():
     phase1_dir = Path('phase1_points_prediction')
     
     if not phase1_dir.exists():
-        print("❌ ERROR: phase1_points_prediction directory not found")
+        print(" ERROR: phase1_points_prediction directory not found")
         return False
     
     original_dir = os.getcwd()
@@ -97,7 +97,7 @@ def run_phase1():
             print("\n   Baseline comparison results:")
             for _, row in df.iterrows():
                 improvement = row['Improvement_vs_Lag1']
-                emoji = "✅" if improvement > 0.05 else "⚠️" if improvement > -0.05 else "❌"
+                emoji = "OK" if improvement > 0.05 else "WARN" if improvement > -0.05 else "FAIL"
                 print(f"     {emoji} {row['Group']}: ML vs Lag1 = {improvement:+.3f}")
         else:
             print(" Baseline comparison not found")
@@ -163,7 +163,7 @@ def run_phase2():
             print("\n   Baseline comparison results:")
             for _, row in df.iterrows():
                 improvement = row['Improvement_vs_Lag1']
-                emoji = "✅" if improvement > 0.05 else "⚠️" if improvement > -0.05 else "❌"
+                emoji = "OK" if improvement > 0.05 else "WARN" if improvement > -0.05 else "FAIL"
                 print(f"     {emoji} {row['Target']} {row['Group']}: ML vs Lag1 = {improvement:+.3f}")
         else:
             print("   Baseline comparison not found")
@@ -215,7 +215,7 @@ def run_phase3():
             print("\n   Portfolio optimization results:")
             for _, row in df.iterrows():
                 overlap = row['overlap_pct']
-                emoji = "✅" if overlap >= 70 else "⚠️"
+                emoji = "OK" if overlap >= 70 else "WARN"
                 print(f"     {emoji} {row['strategy']}: {overlap:.1f}% overlap (ML vs True)")
         else:
             print("\n   Results not found. Run optimization:")
@@ -292,7 +292,7 @@ def print_summary():
         df = pd.read_csv(phase3_metrics)
         for _, row in df.iterrows():
             overlap = row['overlap_pct']
-            emoji = "✅" if overlap >= 70 else "⚠️"
+            emoji = "OK" if overlap >= 70 else "WARN"
             print(f"  {emoji} {row['strategy']}: {overlap:.1f}% overlap | Perf={row['perf_ml']:.2f} | Risk={row['risk_ml']:.2f}")
     else:
         print(" Results not available")
