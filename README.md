@@ -6,7 +6,7 @@
 
 ##  Research Question
 
-> **"Can Modern Portfolio Theory be applied to rugby team selection using machine learning performance predictions, and how does prediction accuracy affect portfolio reliability?"**
+> **"Can Modern Portfolio Theory be applied to rugby team selection using machine learning–based performance predictions, and to what extent does prediction accuracy influence the reliability of the resulting portfolios?**
 
 ---
 
@@ -17,14 +17,16 @@ This project applies **Modern Portfolio Theory (Markowitz, 1952)** to rugby team
 | Phase | Description |
 |-------|-------------|
 | **Phase 1** | Points per 80min prediction |
-| **Phase 2** | Tackles & Meters per 80min prediction |
+| **Phase 2** | Tackles & Meters Carried per 80min prediction |
 | **Phase 3** | Portfolio Optimization (3 strategies) |
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 ```
 rugby-portfolio/
+├── PROPOSAL.md
+├── README.md
 ├── main.py                      # Entry point - runs all phases
 ├── requirements.txt             # Pip dependencies
 ├── environment.yml              # Conda dependencies
